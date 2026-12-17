@@ -1,0 +1,20 @@
+; Engine configuration file.
+; Godot 3.5.x project - Maze Puzzle
+
+config_version=4
+
+[application]
+
+config/name="Maze Puzzle"
+run/main_scene="res://scenes/Main.tscn"
+
+[display]
+
+window/size/width=1024
+window/size/height=640
+window/stretch/mode="2d"
+window/stretch/aspect="keep"
+
+[rendering]
+
+environment/default_clear_color=Color( 0.07, 0.08, 0.11, 1 )
