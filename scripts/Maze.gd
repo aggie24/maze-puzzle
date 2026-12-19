@@ -29,6 +29,7 @@ var start_cell = Vector2.ZERO
 var exit_cell = Vector2.ZERO
 var key_cell = Vector2.ZERO
 var key_taken = false
+var key_guarded = false   # true while the soldier guarding the key is alive
 var visited_cells = {}    # cells the player has walked on (for the trail)
 var hint_path = []        # cells to highlight when a hint is shown
 
@@ -211,6 +212,8 @@ func _draw():
 	# Key
 	if not key_taken:
 		var k = cell_to_pos(key_cell)
+		if key_guarded:
+			draw_arc(k, cs * 0.4, 0, TAU, 20, COLOR_EXIT_LOCKED, max(2.0, cs * 0.05))
 		draw_circle(k + Vector2(-cs * 0.14, 0), cs * 0.13, COLOR_KEY)
 		draw_circle(k + Vector2(-cs * 0.14, 0), cs * 0.05, COLOR_FLOOR)
 		draw_rect(Rect2(k + Vector2(-cs * 0.03, -cs * 0.035), Vector2(cs * 0.32, cs * 0.07)), COLOR_KEY)
